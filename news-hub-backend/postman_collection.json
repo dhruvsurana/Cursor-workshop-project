@@ -1,0 +1,250 @@
+{
+  "info": {
+    "name": "News Hub API",
+    "description": "Complete API collection for News Hub backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Search News",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/search?q=technology&pageSize=10&sortBy=popularity",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "search"],
+          "query": [
+            {"key": "q", "value": "technology"},
+            {"key": "pageSize", "value": "10"},
+            {"key": "sortBy", "value": "popularity"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Top Headlines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/top-headlines?country=us&pageSize=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "top-headlines"],
+          "query": [
+            {"key": "country", "value": "us"},
+            {"key": "pageSize", "value": "10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Sources",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/sources?category=technology&language=en",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "sources"],
+          "query": [
+            {"key": "category", "value": "technology"},
+            {"key": "language", "value": "en"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apple News",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/apple",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "apple"]
+        }
+      }
+    },
+    {
+      "name": "US Headlines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/us-headlines",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "us-headlines"]
+        }
+      }
+    },
+    {
+      "name": "BBC News",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/bbc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "bbc"]
+        }
+      }
+    },
+    {
+      "name": "Save Article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": {\n    \"id\": \"bbc-news\",\n    \"name\": \"BBC News\"\n  },\n  \"author\": \"John Doe\",\n  \"title\": \"Sample Article Title\",\n  \"description\": \"This is a sample article description.\",\n  \"url\": \"https://example.com/article\",\n  \"urlToImage\": \"https://example.com/image.jpg\",\n  \"publishedAt\": \"2026-02-23T12:00:00Z\",\n  \"content\": \"Full article content here...\",\n  \"category\": \"technology\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/news/save",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "save"]
+        }
+      }
+    },
+    {
+      "name": "Get Saved Articles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/saved?page=1&limit=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "saved"],
+          "query": [
+            {"key": "page", "value": "1"},
+            {"key": "limit", "value": "20"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Article",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/news/saved/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "saved", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "507f1f77bcf86cd799439011"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Summarize Article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tesla Announces New Electric Vehicle Model\",\n  \"content\": \"Tesla CEO Elon Musk announced today that the company will be releasing a new electric vehicle model next year. The new model, which is expected to be more affordable than previous Tesla models, is part of the company's effort to make electric vehicles accessible to a wider range of consumers. The vehicle will feature the latest in autonomous driving technology and have a range of over 400 miles on a single charge.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/news/summarize",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "summarize"]
+        }
+      }
+    },
+    {
+      "name": "Analyze Articles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"articles\": [\n    {\n      \"title\": \"Tesla Stock Rises on New Model Announcement\",\n      \"description\": \"Tesla shares jumped 5% following the announcement of a new affordable electric vehicle model.\"\n    },\n    {\n      \"title\": \"Electric Vehicle Sales Surge in Q1\",\n      \"description\": \"Electric vehicle sales increased 40% compared to last year.\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/news/insights",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "analyze"]
+        }
+      }
+    },
+    {
+      "name": "Generate Insights",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"articles\": [\n    {\n      \"title\": \"Apple Announces New iPhone Features\",\n      \"description\": \"Apple reveals AI-powered features for the next iPhone.\",\n      \"source\": \"TechCrunch\"\n    },\n    {\n      \"title\": \"Google Launches New AI Assistant\",\n      \"description\": \"Google introduces enhanced AI capabilities in its assistant.\",\n      \"source\": \"The Verge\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/news/insights",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "news", "insights"]
+        }
+      }
+    }
+  ]
+}
